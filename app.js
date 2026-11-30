@@ -11,7 +11,7 @@
 // A day's word is used only if its valid-word count is inside the band (15 to 50, 4+ letters).
 // Today's word is shown if it's valid; otherwise the most recent earlier valid day is shown, with its date.
 
-const BUILD = "0.3.0-b59";
+const BUILD = "0.3.0-b60";
 const SITE_URL = "https://froobaloo.com/sourceword/"; // path to confirm on launch
 const STORE_PREFIX = "sourceword:play:";
 const MODES = { normal: 4, hard: 4 };
@@ -81,7 +81,13 @@ function deviceId() {
   }
 }
 
+// Consent (Froobaloo hub kit): nothing is sent, and no device id is created, unless the player tapped Allow.
+function analyticsAllowed() {
+  return !!(window.Froobaloo && window.Froobaloo.consent && window.Froobaloo.consent.get() === "yes");
+}
+
 function track(eventType, props) {
+  if (!analyticsAllowed()) return;
   try {
     fetch(AMPLITUDE_URL, {
       method: "POST",
@@ -1678,6 +1684,10 @@ function renderArchive() {
   }
 }
 
+document.getElementById("analytics-choice").addEventListener("click", () => {
+  if (window.Froobaloo && window.Froobaloo.showConsent) window.Froobaloo.showConsent(true);
+});
+
 el.archiveBtn.addEventListener("click", () => {
   renderArchive();
   openDialog(el.archive);
@@ -1693,6 +1703,7 @@ el.settingsClose.addEventListener("click", () => el.settings.close());
 async function init() {
   const today = todayET();
   document.title = `Sourceword (${BUILD})`;
+  if (window.Froobaloo && window.Froobaloo.showConsent) window.Froobaloo.showConsent();
   el.date.dataset.day = today;
   el.date.textContent = shortDate(today);
   try {
