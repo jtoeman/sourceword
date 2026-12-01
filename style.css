@@ -979,6 +979,20 @@ footer {
   text-decoration: none;
 }
 
+/* Email signup box (from the hub kit). The kit's button text is white, so the accent is a darker gold. */
+.email-signup {
+  display: block;
+  margin-top: 0.75rem;
+  --panel: #17142a;
+  --ink: #f2efe6;
+  --ink-soft: #a29dbe;
+  --line: #3a3560;
+  --page: #221e3a;
+  --violet: #a16207;
+  --focus: #f5b82e;
+  --tile-shadow: #0e0c1c;
+}
+
 .next-game:hover,
 .next-game:focus-visible {
   border-color: var(--accent);

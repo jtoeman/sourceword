@@ -1,4 +1,4 @@
-// Sourceword, build 0.3.0-b59
+// Sourceword, build 0.3.0-b61
 // Scoring: base by length (Boggle table: 4 = 1, 5 = 2, 6 = 3, 7 = 5, 8+ = 11), 4-letter minimum.
 // Bonus slots, each worth the points of one word of that length:
 //   - all letters: a valid word using every distinct source letter (one bonus per day, worth the lowest-valued such word)
@@ -11,7 +11,7 @@
 // A day's word is used only if its valid-word count is inside the band (15 to 50, 4+ letters).
 // Today's word is shown if it's valid; otherwise the most recent earlier valid day is shown, with its date.
 
-const BUILD = "0.3.0-b60";
+const BUILD = "0.3.0-b61";
 const SITE_URL = "https://froobaloo.com/sourceword/"; // path to confirm on launch
 const STORE_PREFIX = "sourceword:play:";
 const MODES = { normal: 4, hard: 4 };
@@ -113,6 +113,11 @@ function track(eventType, props) {
     // Analytics must never break the game.
   }
 }
+// The hub kit fires froobaloo:signup after a successful email signup. The detail holds only the
+// game id and where the box sat, never the address. track() sends nothing before consent.
+window.addEventListener("froobaloo:signup", (e) => {
+  track("Email Signup Submitted", { location: (e.detail && e.detail.location) || "results" });
+});
 let current = null; // { puzzle, play } for redraws
 
 const el = {
