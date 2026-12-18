@@ -1,4 +1,4 @@
-// Sourceword, build 0.3.0-b62
+// Sourceword, build 0.3.0-b63
 // Scoring: base by length (Boggle table: 4 = 1, 5 = 2, 6 = 3, 7 = 5, 8+ = 11), 4-letter minimum.
 // Bonus slots, each worth the points of one word of that length:
 //   - all letters: a valid word using every distinct source letter (one bonus per day, worth the lowest-valued such word)
@@ -11,7 +11,7 @@
 // A day's word is used only if its valid-word count is inside the band (15 to 50, 4+ letters).
 // Today's word is shown if it's valid; otherwise the most recent earlier valid day is shown, with its date.
 
-const BUILD = "0.3.0-b62";
+const BUILD = "0.3.0-b63";
 const SITE_URL = "https://froobaloo.com/sourceword/"; // path to confirm on launch
 const STORE_PREFIX = "sourceword:play:";
 const MODES = { normal: 4, hard: 4 };
@@ -397,7 +397,7 @@ function pickDate(valid, today) {
 // Checking list (common words, see README): every guess must be in it.
 async function loadWords() {
   if (window.WORD_DATA) return window.WORD_DATA;
-  const res = await fetchWithTimeout("words.json", { cache: "force-cache" });
+  const res = await fetchWithTimeout(`words.json?v=${BUILD}`, { cache: "force-cache" });
   if (!res.ok) throw new Error(`words.json: HTTP ${res.status}`);
   return res.json();
 }
@@ -405,7 +405,7 @@ async function loadWords() {
 // Common words (Zipf 3.0+), built by tools/build_common.py. If it can't load, every word counts as common.
 async function loadCommon() {
   try {
-    const res = await fetchWithTimeout("common.json", { cache: "force-cache" });
+    const res = await fetchWithTimeout(`common.json?v=${BUILD}`, { cache: "force-cache" });
     if (!res.ok) throw new Error(`common.json: HTTP ${res.status}`);
     return new Set(await res.json());
   } catch (err) {
@@ -417,7 +417,7 @@ async function loadCommon() {
 // Blocked words (blocked.json). If it can't load, the game still runs with no blocked words.
 async function loadBlocked() {
   try {
-    const res = await fetchWithTimeout("blocked.json", { cache: "force-cache" });
+    const res = await fetchWithTimeout(`blocked.json?v=${BUILD}`, { cache: "force-cache" });
     if (!res.ok) throw new Error(`blocked.json: HTTP ${res.status}`);
     return new Set((await res.json()).map((w) => String(w).toLowerCase()));
   } catch (err) {

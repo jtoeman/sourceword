@@ -35,6 +35,8 @@ Each daily source word must have 15 to 50 valid words (4+ letters). Check a cand
 
 Step 8 (build 0.3.0-b21): obscure words (not common English, see common.json) are allowed and always bonus. Core is the day's curated list from the sheet's Core column (column H, comma-separated) if it has one, otherwise the first 10 common words per length. blocked.json lists words that are never accepted or counted. A blocked guess gets "Not accepted."
 
+Build 0.3.0-b63: bigger word list. words.json grew by 10% (25,286 to 27,822 words) after players reported common words being rejected. The new words are Wordnik words of 4 to 7 letters that were missing, ranked by English frequency (wordfreq), with proper nouns, abbreviations and crude words removed by hand. Seven reported words with 3 or more reports were also added (navel, pleat, elan, hone, mane, tang, spore). New words at Zipf 3.0+ went into common.json too; reported words always do. Every day in the sheet through 1/14 was checked and stays inside the 15 to 50 band. The full list is in `tools/word-additions-2026-12-18.txt`. The word lists now load with `?v=<build>` so returning players get the new list instead of a cached copy.
+
 Build 0.3.0-b62: share tracking. Share Tapped replaces Share Clicked on the result Share button. Share Completed (same properties plus method: share_sheet or clipboard) fires when the share sheet closes without a cancel or the copy works.
 
 Build 0.3.0-b61: email signup box (hub kit, tag sourceword) on the day-complete card, under the next-game link. Logs Email Signup Submitted (location results) after consent, never the address.
